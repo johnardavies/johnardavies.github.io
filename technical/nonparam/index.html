@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Notes on Nonparametric density estimation | John&#39;s Site</title>
+<meta name="keywords" content="technical">
+<meta name="description" content="The City through the rain, London, May 2023
+Notes on Nonparametric density estimation
+A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model&rsquo;s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.">
+<meta name="author" content="John Davies">
+<link rel="canonical" href="https://johnardavies.github.io/technical/nonparam/">
+<link crossorigin="anonymous" href="https://johnardavies.github.io/assets/css/stylesheet.d6fcd20a4fb86efa4dfac8ec95da60244cc8871042183da1ef28e3a762ad79c8.css" integrity="sha256-1vzSCk&#43;4bvpN&#43;sjsldpgJEzIhxBCGD2h7yjjp2Ktecg=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://johnardavies.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://johnardavies.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://johnardavies.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://johnardavies.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://johnardavies.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://johnardavies.github.io/technical/nonparam/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+</script>
+
+<script defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJ821LVT08"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-YJ821LVT08');
+        }
+      </script><meta property="og:url" content="https://johnardavies.github.io/technical/nonparam/">
+  <meta property="og:site_name" content="John&#39;s Site">
+  <meta property="og:title" content="Notes on Nonparametric density estimation">
+  <meta property="og:description" content="The City through the rain, London, May 2023
+Notes on Nonparametric density estimation A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model’s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="technical">
+    <meta property="article:published_time" content="2026-12-09T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
+    <meta property="article:tag" content="Technical">
+    <meta property="og:image" content="https://johnardavies.github.io/Londonview.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://johnardavies.github.io/Londonview.jpeg">
+<meta name="twitter:title" content="Notes on Nonparametric density estimation">
+<meta name="twitter:description" content="The City through the rain, London, May 2023
+Notes on Nonparametric density estimation
+A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model&rsquo;s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Technicals",
+      "item": "https://johnardavies.github.io/technical/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Notes on Nonparametric density estimation",
+      "item": "https://johnardavies.github.io/technical/nonparam/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Notes on Nonparametric density estimation",
+  "name": "Notes on Nonparametric density estimation",
+  "description": "The City through the rain, London, May 2023\nNotes on Nonparametric density estimation A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model\u0026rsquo;s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.\n",
+  "keywords": [
+    "technical"
+  ],
+  "articleBody": "The City through the rain, London, May 2023\nNotes on Nonparametric density estimation A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model’s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.\nOne approach to model a probability distribution is to choose a distribution and estimate its parameters from the data. For example, with a Normal distribution the data’s mean and standard deviation are the only two parameters needed. However, in practice, data may not naturally follow a particular distribution so fitting a set distribution can be misleading. A nonparametric approach has the advantage it does not impose a constraint on what form the distribution can take.\nThis note reviews the basics of nonparametric probability density estimation in the context of:\n1.\tA Histogram\n2.\tKernel density estimation\n1.\tA Histogram The most basic nonparametric approach to estimating a distribution is a histogram. In a histogram the space of possible outcomes is divided up into bins of width h starting at a set point $x_0$ and counting how many data points fall in each bin dividing by the total number of data points. A probability density gives the probability that a data point falls within a given continuous interval. As each bin is h units wide, we therefore divide the share of all datapoints inside a bin by the bin width. This gives a probability density of the form:\nThis estimate of the probability density depends on:\n•\tBin width With narrower bin widths the histogram is less smooth. There is a bias-variance trade-off with wider bins having lower variance, but greater bias\n•\tStarting point of the bins The point $x_0$ from which we start counting the bins affects the distribution\nOne way to avoid an arbitrary starting point for the bins is to centre each bin of the histogram on a data point and count the number of points falling within a bin of width h either side. A so-called ’naive estimator’. The probability density function then becomes:\nEach data point then becomes the centre of a bin of width h which extends h/2 units either side. This can be generalised using the technique of Kernel density estimation.\n2.\tKernel density estimation A nonparametric approach to estimating probability densities is to fit kernel density functions to data which average over the nearby data in the histogram smoothing it. The estimated probability density at x can be written as:\nWhere N the number of data points and K can be different kinds of kernel and h the kernel’s bandwidth. In the kernel density estimator the probability density at each possible x value is an average over all the N data points in the sample. However, at any given x, data points that are further away contribute less or not at all to this average due to how they are weighted by the kernel function. The kernel has to satisfy the constraint that its integral is 1 as it is a probability distribution. The more data points that are close to a given x value the higher is the probability density at that point. Over the full range of x values all data points contribute equally to the overall density (rather than at a single point) as they have the same kernel which integrates to the same amount.\nThis means that their distributions can be normalised to 1, summed over all the data points and then averaged giving a probability density.\n2.1 Kernel functions\nTwo of the most common kernel functions are the Uniform kernel and the Gaussian kernel shown below. Here the uniform kernel is defined in terms of a bandwidth of 1.\nThe Uniform Kernel function\nThe uniform kernel function gives the naive estimator form described previously. Here the weight function is:\nWriting this in terms of the x values that satisfies this makes the relationship clearer: The function is 1 within h/2 of a given data point. The value of the kernel when integrated is h. The kernel density function integrates to 1 as a probability density.\nThe chart below shows the kernel density estimated using the Python class in Appendix A1. The class produces the different kernel densities for a given set of data drawn from a random distribution (Here a Chi squared distribution of order five – effectively the cube of five normal distributions).\nuniform_five = KernelEstimator(2, 100, \"uniform_kernel\") uniform_five.chart_values() and with a bandwidth of 5\nuniform_five = KernelEstimator(5, 100, \"uniform_kernel\") uniform_five.chart_values() The Gaussian Kernel function\nA limitation of the uniform kernel is that the resulting kernel density estimator is not smooth. To address this, other types of kernel can be used that produces probability densities that are locally smooth. A standard kernel of this form is the Gaussian function which has this property.\nWhen inserted into the kernel density this resulting sum integrates to 1 like a probability density:\nThe integral is between +/- infinity which may not make practical sense in some applications. As a result there are kernels like the Epanechnikov kernel which are finitely bounded.\nThe chart below shows the kernel density for the Gaussian kernel estimated using the Python class in Appendix A1.\nnormal_five = KernelEstimator(2, 100, \"normal_kernel\") normal_five.chart_values() and with a bandwidth of 5\nnormal_five = KernelEstimator(5, 100, \"normal_kernel\") normal_five.chart_values() References Ethem Alpaydin, ‘Introduction to Machine Learning’\nJohnston and Dinardo, ‘Econometric Methods’\nAppendix A1 Class that calculates kernel densities with different estimators The class below produces the different kernel densities for a given set of data drawn from a random distribution (Here a Chi squared distribution of order five).\nimport matplotlib.pyplot as plt import numpy as np from scipy.stats import chi2 class KernelEstimator: \"\"\" A class that generates some random data and fits different Kernel densities to it compared to a histogram\"\"\" def __init__(self, bandwidth, sample_size, kernel_type): # Specifies the bandwidth and sample size self.bandwidth = bandwidth self.sample_size = sample_size rnd = np.random.default_rng(seed=42) # Creates sample_size points drawn from a distribution. Here Chi squared. self.samples = rnd.chisquare(df=5, size=self.sample_size) # Creates 31 points between 0 and 15 used to evaluate the x values to evaluate the probability density self.x_values = np.linspace(0, 15, 31) # Selects the kernel according to the specified kernel when the class is initialised if kernel_type == \"uniform_kernel\": self.chart_title = \"Regular kernel\" self.kernel = self.uniform elif kernel_type == \"normal_kernel\": self.chart_title = \"Normal kernel\" self.kernel = self.gaussian # Apply the kernel smoothing self.y_values = self.kernel_smoothing() @staticmethod def gaussian(x): \"\"\"The gaussian kernel\"\"\" return np.exp(-(x ** 2) / 2) / np.sqrt(2 * np.pi) @staticmethod def uniform(x): \"\"\"If x is within 1/2h of a data point return 1 otherwise set to zero\"\"\" return np.where(np.abs(x) \u003c 0.5, 1, 0) def kernel_smoothing(self): \"\"\"Applies the kernel density estimator\"\"\" z = (self.x_values[:, None] - self.samples) / self.bandwidth return self.kernel(z).sum(axis=1) / (self.sample_size * self.bandwidth) def chart_values(self): \"\"\"Plots the histogram values and kernel density results\"\"\" plt.plot(self.x_values, self.y_values, label=self.chart_title) plt.hist(self.samples, bins=50, density=True, label=\"Histogram counts\", color='lightblue') plt.xlabel(\"x\") plt.ylabel(\"Counts and probability density\") plt.legend(loc=\"upper right\") plt.gca().spines[['top', 'right']].set_visible(False) plt.tight_layout() plt.savefig(f\"{self.chart_title}.png\", dpi=300, bbox_inches=\"tight\") plt.show() ",
+  "wordCount" : "1213",
+  "inLanguage": "en",
+  "image":"https://johnardavies.github.io/Londonview.jpeg","datePublished": "2026-12-09T00:00:00Z",
+  "dateModified": "2026-12-09T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "John Davies"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://johnardavies.github.io/technical/nonparam/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "John's Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://johnardavies.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://johnardavies.github.io/" accesskey="h" title="John&#39;s Site (Alt + H)">John&#39;s Site</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://johnardavies.github.io/creative_industries" title="creative industries">
+                    <span>creative industries</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://johnardavies.github.io/other_data_projects" title="other data projects">
+                    <span>other data projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://johnardavies.github.io/talks/" title="talks">
+                    <span>talks</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://johnardavies.github.io/technical/" title="technical">
+                    <span>technical</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://johnardavies.github.io/categories/" title="categories">
+                    <span>categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://johnardavies.github.io/tags/" title="tags">
+                    <span>tags</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Notes on Nonparametric density estimation
+    </h1>
+    <div class="post-meta"><span title='2026-12-09 00:00:00 +0000 UTC'>December 9, 2026</span>&nbsp;·&nbsp;John Davies
+
+</div>
+  </header> 
+<figure class="entry-cover"><img loading="eager" src="https://johnardavies.github.io/Londonview.jpeg" alt="">
+        
+</figure>
+  <div class="post-content"><p>The City through the rain, London, May 2023</p>
+<h3 id="notes-on-nonparametric-density-estimation">Notes on Nonparametric density estimation<a hidden class="anchor" aria-hidden="true" href="#notes-on-nonparametric-density-estimation">#</a></h3>
+<p>A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting parameters for the function then fully describe the model. An alternative approach is a nonparametric one where the data affects the model&rsquo;s relationship directly – subject to constraints defined by parameters. The difference being that, unlike a parametric model, the parameters do not completely determine the relationship without the data.</p>
+<p>One approach to model a probability distribution is to choose a distribution and estimate its parameters from the data. For example, with a Normal distribution the data’s mean and standard deviation are the only two parameters needed. However, in practice, data may not naturally follow a particular distribution so fitting a set distribution can be misleading. A nonparametric approach has the advantage it does not impose a constraint on what form the distribution can take.</p>
+<p>This note reviews the basics of nonparametric probability density estimation in the context of:</p>
+<p><strong>1.	A Histogram</strong><br>
+<strong>2.	Kernel density estimation</strong></p>
+<h3 id="1a-histogram">1.	A Histogram<a hidden class="anchor" aria-hidden="true" href="#1a-histogram">#</a></h3>
+<p>The most basic nonparametric approach to estimating a distribution is a histogram. In a histogram the space of possible outcomes is divided up into bins of width h starting at a set point $x_0$ and counting how many data points fall in each bin dividing by the total number of data points. A probability density gives the probability that a data point falls within a given continuous interval. As each bin is h units wide, we therefore divide the share of all datapoints inside a bin by the bin width. This gives a probability density of the form:</p>
+<p><img alt="nonparam_1" loading="lazy" src="https://johnardavies.github.io/nonparam_1.png"></p>
+<p>This estimate of the probability density depends on:</p>
+<p>•	<strong>Bin width</strong> With narrower bin widths the histogram is less smooth. There is a bias-variance trade-off with wider bins having lower variance, but greater bias</p>
+<p>•	<strong>Starting point of the bins</strong> The point $x_0$ from which we start counting the bins affects the distribution</p>
+<p>One way to avoid an arbitrary starting point for the bins is to centre each bin of the histogram on a data point and count the number of points falling within a bin of width h either side. A so-called &rsquo;naive estimator&rsquo;. The probability density function then becomes:</p>
+<p><img alt="nonparam_2" loading="lazy" src="https://johnardavies.github.io/nonparam_2.png"></p>
+<p>Each data point then becomes the centre of a bin of width h which extends h/2 units either side. This can be generalised using the technique of Kernel density estimation.</p>
+<h3 id="2-kernel-density-estimation">2.	 Kernel density estimation<a hidden class="anchor" aria-hidden="true" href="#2-kernel-density-estimation">#</a></h3>
+<p>A nonparametric approach to estimating probability densities is to fit kernel density functions to data which average over the nearby data in the histogram smoothing it. The estimated probability density at x can be written as:</p>
+<p><img alt="nonparam_3" loading="lazy" src="https://johnardavies.github.io/nonparam_3.png"></p>
+<p>Where N the number of data points and K can be different kinds of kernel and h the kernel&rsquo;s bandwidth.
+In the kernel density estimator the probability density at each possible x value is an average over all the N data points in the sample. However, at any given x, data points that are further away contribute less or not at all to this average due to how they are weighted by the kernel function. The kernel has to satisfy the constraint that its integral is 1 as it is a probability distribution.
+<img alt="nonparam_8" loading="lazy" src="https://johnardavies.github.io/nonparam_8.png">
+The more data points that are close to a given x value the higher is the probability density at that point. Over the full range of x values all data points contribute equally to the overall density (rather than at a single point) as they have the same kernel which integrates to the same amount.</p>
+<p><img alt="nonparam_8" loading="lazy" src="https://johnardavies.github.io/nonparam_8.png"></p>
+<p>This means that their distributions can be normalised to 1, summed over all the data points and then averaged giving a probability density.</p>
+<p><strong>2.1 Kernel functions</strong></p>
+<p>Two of the most common kernel functions are the Uniform kernel and the Gaussian kernel shown below. Here the uniform kernel is defined in terms of a bandwidth of 1.</p>
+<p><img alt="nonparam_4" loading="lazy" src="https://johnardavies.github.io/nonparam_4.png"></p>
+<p><strong>The Uniform Kernel function</strong></p>
+<p>The uniform kernel function gives the naive estimator form described previously. Here the weight function is:</p>
+<p><img alt="nonparam_5" loading="lazy" src="https://johnardavies.github.io/nonparam_5.png">
+Writing this in terms of the x values that satisfies this makes the relationship clearer:
+<img alt="nonparam_5a" loading="lazy" src="https://johnardavies.github.io/nonparam_5a.png"></p>
+<p>The function is 1 within h/2 of a given data point. The value of the kernel when integrated is h. The kernel density function integrates to 1 as a probability density.</p>
+<p><img alt="nonparam_6" loading="lazy" src="https://johnardavies.github.io/nonparam_6.png"></p>
+<p>The chart below shows the kernel density estimated using the Python class in Appendix A1. The class produces the different kernel densities for a given set of data drawn from a random distribution (Here a Chi squared distribution of order five – effectively the cube of five normal distributions).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">uniform_five = KernelEstimator(2, 100, &#34;uniform_kernel&#34;)</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">uniform_five.chart_values()</span>
+</span></span></code></pre></div><p><img alt="nonparam_7" loading="lazy" src="https://johnardavies.github.io/nonparam_7.png"></p>
+<p>and with a bandwidth of 5</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">uniform_five = KernelEstimator(5, 100, &#34;uniform_kernel&#34;)</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">uniform_five.chart_values()</span>
+</span></span></code></pre></div><p><img alt="nonparam_7a" loading="lazy" src="https://johnardavies.github.io/nonparam_7a.png"></p>
+<p><strong>The Gaussian Kernel function</strong></p>
+<p>A limitation of the uniform kernel is that the resulting kernel density estimator is not smooth. To address this, other types of kernel can be used that produces probability densities that are locally smooth. A standard kernel of this form is the Gaussian function which has this property.</p>
+<p><img alt="nonparam_9" loading="lazy" src="https://johnardavies.github.io/nonparam_9.png"></p>
+<p>When inserted into the kernel density this resulting sum integrates to 1 like a probability density:</p>
+<p><img alt="nonparam_10" loading="lazy" src="https://johnardavies.github.io/nonparam_10.png">
+The integral is between +/- infinity which may not make practical sense in some applications. As a result there are kernels like the Epanechnikov kernel which are finitely bounded.</p>
+<p>The chart below shows the kernel density for the Gaussian kernel estimated using the Python class in Appendix A1.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">normal_five = KernelEstimator(2, 100, &#34;normal_kernel&#34;)</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">normal_five.chart_values()</span>
+</span></span></code></pre></div><p><img alt="nonparam_11" loading="lazy" src="https://johnardavies.github.io/nonparam_11.png">
+and with a bandwidth of 5</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">normal_five = KernelEstimator(5, 100, &#34;normal_kernel&#34;)</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">normal_five.chart_values()</span>
+</span></span></code></pre></div><p><img alt="nonparam_11a" loading="lazy" src="https://johnardavies.github.io/nonparam_11a.png"></p>
+<h4 id="references">References<a hidden class="anchor" aria-hidden="true" href="#references">#</a></h4>
+<p>Ethem Alpaydin, &lsquo;Introduction to Machine Learning&rsquo;<br>
+Johnston and Dinardo, &lsquo;Econometric Methods&rsquo;</p>
+<h3 id="appendix-a1-class-that-calculates-kernel-densities-with-different-estimators">Appendix A1 Class that calculates kernel densities with different estimators<a hidden class="anchor" aria-hidden="true" href="#appendix-a1-class-that-calculates-kernel-densities-with-different-estimators">#</a></h3>
+<p>The class below produces the different kernel densities for a given set of data drawn from a random distribution (Here a Chi squared distribution of order five).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">import matplotlib.pyplot as plt</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">import numpy as np</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">from scipy.stats import chi2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">class KernelEstimator</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34; A class that generates some random data and fits different Kernel densities to it compared to a histogram&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">def __init__(self, bandwidth, sample_size, kernel_type)</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Specifies the bandwidth and sample size</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">self.bandwidth = bandwidth</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">self.sample_size = sample_size</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">rnd = np.random.default_rng(seed=42)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Creates sample_size points drawn from a distribution. Here Chi squared.</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">self.samples = rnd.chisquare(df=5, size=self.sample_size)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Creates 31 points between 0 and 15 used to evaluate the x values to evaluate the probability density</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">self.x_values = np.linspace(0, 15, 31)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Selects the kernel according to the specified kernel when the class is initialised</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">if kernel_type == &#34;uniform_kernel&#34;:</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">self.chart_title = &#34;Regular kernel&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">self.kernel = self.uniform</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">elif kernel_type == &#34;normal_kernel&#34;:</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">self.chart_title = &#34;Normal kernel&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#ae81ff">self.kernel = self.gaussian</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Apply the kernel smoothing</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">self.y_values = self.kernel_smoothing()</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    @<span style="color:#ae81ff">staticmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">def gaussian(x)</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;The gaussian kernel&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">return np.exp(-(x ** 2) / 2) / np.sqrt(2 * np.pi)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    @<span style="color:#ae81ff">staticmethod</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">def uniform(x)</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;If x is within 1/2h of a data point return 1 otherwise set to zero&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">return np.where(np.abs(x) &lt; 0.5, 1, 0)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">def kernel_smoothing(self)</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;Applies the kernel density estimator&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">z = (self.x_values[:, None] - self.samples) / self.bandwidth</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">return self.kernel(z).sum(axis=1) / (self.sample_size * self.bandwidth)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">def chart_values(self)</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;&#34;&#34;Plots the histogram values and kernel density results&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.plot(self.x_values, self.y_values, label=self.chart_title)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.hist(self.samples, bins=50, density=True, label=&#34;Histogram counts&#34;, color=&#39;lightblue&#39;)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.xlabel(&#34;x&#34;)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.ylabel(&#34;Counts and probability density&#34;)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.legend(loc=&#34;upper right&#34;)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.gca().spines[[&#39;top&#39;, &#39;right&#39;]].set_visible(False)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.tight_layout()</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.savefig(f&#34;{self.chart_title}.png&#34;, dpi=300, bbox_inches=&#34;tight&#34;)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">plt.show()</span>
+</span></span></code></pre></div>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://johnardavies.github.io/tags/technical/">Technical</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://johnardavies.github.io/">John&#39;s Site</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
