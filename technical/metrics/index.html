@@ -88,7 +88,7 @@ These come up frequently, so it felt worth reviewing the relationship between th
     <meta property="article:tag" content="Technical">
     <meta property="og:image" content="https://johnardavies.github.io/rotterdam.jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://johnardavies.github.io/Rotterdam.jpeg">
+<meta name="twitter:image" content="https://johnardavies.github.io/rotterdam.jpeg">
 <meta name="twitter:title" content="Three metrics: Notes on the relationship between regression and correlation coefficients (and R²)">
 <meta name="twitter:description" content="De Rotterdam, Rotterdam, October 2027
 Introduction
@@ -141,7 +141,7 @@ These come up frequently, so it felt worth reviewing the relationship between th
   "articleBody": "De Rotterdam, Rotterdam, October 2027\nIntroduction\nThe following metrics are closely related:\nR squared $R^2$ How much of the variance in a variable a model can explain\nBeta $\\beta$ The coefficient that minimises the sum of squared errors\nCorrelation $\\rho$ The extent to which two variables have a linear relationship or not\nThese come up frequently, so it felt worth reviewing the relationship between them in the context of simple linear regression. In what follows y is the dependent variable, x the independent variable and $\\alpha$ and $\\beta$ the intercept and slope coefficients respectively. $$ y = \\alpha + \\beta x $$1. The relationship between a regression coefficient and correlation The least squares regression slope coefficient for a regression with one explanatory variable is:\nThe correlation coefficient $\\rho$ is a metric that has the value of 1 when there is perfect positive correlation and -1 when there is perfect negative correlation. It is obtained by normalising the covariance between x and y by their respective standard deviations. It can also be expressed for a single explanatory variable as the $\\beta$ coefficient multiplied by the ratio of the standard deviations of the dependent and independent variables. If we set y to be an exact linear relationship to x i.e. y = kx (any constant in the relationship gets removed in calculating the deviation from the mean), then the k gets normalised out to 1 with the correct sign. If we normalise the y and x variables by their respective standard deviations then their transformed values’ standard deviations both become 1. The regression coefficient of a single variable linear regression on the transformed data then becomes the correlation coefficient.\n2.The relationship between R², correlation and model predictions The $R^2$ is the proportion of the variation in the dependent variable that the model can explain. The base level of variation that can be explained is the variance of the dependent variable. This represents the sum of squared errors that an average has (this being equivalent to least square regression with just a constant). Adding variables can only reduce the sum of squared errors below that. Using the least squares estimate of the constant $\\alpha$ and $\\beta$\nwe obtain: This shows that the least squares regression will return the average $\\bar{y}$ value in response to the average x value $\\bar{x}$. Using this to calculate the ESS gives:\nSubstituting this into $R^2$ gives:\n$R^2$ is therefore the square of the correlation coefficient $\\rho$ for a regression with a single explanatory variable. Literally R-squared, hence the name.\nLooking at the top term of the R-squared:\nRewriting the second term imposing the conditions that are satisfied by a least squares estimator:\nWe can then split:\nTotal Sum of Squares (TSS) = Explained Sum of Squares (ESS) + Residual Sum of Squares (RSS)\nand write $R^2$ in terms of the ratio of the model’s variation to the dependent variable’s variation.\n",
   "wordCount" : "482",
   "inLanguage": "en",
-  "image":"https://johnardavies.github.io/Rotterdam.jpeg","datePublished": "2026-12-29T00:00:00Z",
+  "image":"https://johnardavies.github.io/rotterdam.jpeg","datePublished": "2026-12-29T00:00:00Z",
   "dateModified": "2026-12-29T00:00:00Z",
   "author":{
     "@type": "Person",
@@ -244,7 +244,7 @@ These come up frequently, so it felt worth reviewing the relationship between th
 
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="https://johnardavies.github.io/Rotterdam.jpeg" alt="">
+<figure class="entry-cover"><img loading="eager" src="https://johnardavies.github.io/rotterdam.jpeg" alt="">
         
 </figure>
   <div class="post-content"><p>De Rotterdam, Rotterdam, October 2027</p>
