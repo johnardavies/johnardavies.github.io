@@ -8,10 +8,48 @@ xmlns:content="http://purl.org/rss/1.0/modules/content/">
 Site</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Sep 2024 00:00:00 
-+0000</lastBuildDate><atom:link 
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link 
 href="https://johnardavies.github.io/technical/index.xml" rel="self" 
 type="application/rss+xml" />
+
+    <item>
+      <title>Three metrics: Notes on the relationship between regression and correlation coefficients (and R²)</title>
+      <link>https://johnardavies.github.io/technical/metrics/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://johnardavies.github.io/technical/metrics/</guid>
+      <description>&lt;p&gt;De Rotterdam, Rotterdam, October 2027&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Introduction&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The following metrics are closely related:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;R squared&lt;/strong&gt; $R^2$ How much of the variance in a variable a model can explain&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Beta&lt;/strong&gt; $\beta$ The coefficient that minimises the sum of squared errors&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Correlation&lt;/strong&gt; $\rho$ The extent to which two variables have a linear relationship or not&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;These come up frequently, so it felt worth reviewing the relationship between them in the context of simple linear regression. In what follows y is the dependent variable, x the independent variabl$
+&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Notes on Nonparametric density estimation</title>
+      <link>https://johnardavies.github.io/technical/nonparam/</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://johnardavies.github.io/technical/nonparam/</guid>
+      <description>&lt;p&gt;The city through the rain, London, May 2023&lt;/p&gt;
+&lt;h3 id=&#34;notes-on-nonparametric-density-estimation&#34;&gt;Notes on Nonparametric density estimation&lt;/h3&gt;
+&lt;p&gt;A statistical model often consists of a functional form and a set of parameters. The parameters are estimated from the data to optimise the model according to some criterion. The resulting paramete$
+    </item>
+
+
+
+
+
+
+    
     <item>
       <title>Notes on the Bias Variance trade-off and Ridge regression</title>
       <link>https://johnardavies.github.io/technical/bias_var/</link>
